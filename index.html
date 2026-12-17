@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#1e3a8a">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>مركز العائلة للإرشاد الأسري والتدريب</title>
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#1e3a8a">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -17,13 +17,13 @@
       --border: #cbd5e1;
       --danger: #dc2626;
       --success: #16a34a;
+      --warning: #d97706;
       --text: #0f172a;
       --muted: #64748b;
     }
     * { box-sizing: border-box; font-family: 'Cairo', sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); }
 
-    /* Login */
     #loginView {
       min-height: 100vh; display: flex; align-items: center; justify-content: center;
       background: linear-gradient(135deg, var(--primary), var(--secondary)); padding: 20px;
@@ -42,16 +42,17 @@
     }
     input:focus, select:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,0.12); }
     .btn {
-      padding: 10px 16px; border: none; border-radius: 10px; font-weight: 700;
-      font-size: 13px; cursor: pointer; transition: 0.2s;
+      padding: 8px 14px; border: none; border-radius: 9px; font-weight: 700;
+      font-size: 12px; cursor: pointer; transition: 0.2s; text-decoration: none; display: inline-block;
     }
-    .btn-primary { background: var(--primary); color: #fff; width: 100%; }
-    .btn-primary:hover { background: #1e40af; }
+    .btn-primary { background: var(--primary); color: #fff; }
     .btn-success { background: var(--success); color: #fff; }
     .btn-danger { background: var(--danger); color: #fff; }
+    .btn-warning { background: var(--warning); color: #fff; }
+    .btn-wa { background: #16a34a; color: #fff; }
     .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
+    .btn-sm { padding: 5px 9px; font-size: 11px; margin: 2px; }
 
-    /* App Layout */
     #appView { display: none; min-height: 100vh; }
     .topbar {
       background: linear-gradient(135deg, var(--primary), var(--secondary));
@@ -70,14 +71,15 @@
     }
     .nav button.active { background: var(--primary); color: #fff; }
 
-    .container { max-width: 1100px; margin: 16px auto; padding: 0 14px 40px; }
+    .container { max-width: 1120px; margin: 16px auto; padding: 0 14px 40px; }
     .card {
       background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 16px; margin-bottom: 16px;
+      border-radius: 14px; padding: 16px; margin-bottom: 16px; overflow-x: auto;
     }
     .card h3 { margin: 0 0 12px; font-size: 15px; color: var(--primary); }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
     .stat-box {
       background: #f8fafc; border: 1px solid var(--border); border-radius: 12px;
       padding: 14px; text-align: center;
@@ -90,15 +92,15 @@
       border: 1px solid var(--border); padding: 6px 10px; border-radius: 8px; font-size: 12px;
     }
     .checkbox-item input { width: auto; }
+    .badge { padding: 3px 8px; border-radius: 99px; font-size: 11px; font-weight: 700; background: #e2e8f0; }
 
-    table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; min-width: 560px; }
     th { background: var(--primary); color: #fff; padding: 8px; text-align: center; }
     td { border: 1px solid #e2e8f0; padding: 8px; text-align: center; }
 
     .section { display: none; }
     .section.active { display: block; }
 
-    /* Protected Book Viewer Modal */
     #bookModal {
       display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.92);
       z-index: 9999; align-items: center; justify-content: center; padding: 16px;
@@ -131,19 +133,17 @@
 </head>
 <body>
 
-  <!-- Login View -->
   <div id="loginView">
     <div class="login-card">
       <h1>مركز العائلة للإرشاد الأسري</h1>
-      <p>بوابة الإدارة والسكرتارية والمعلمين</p>
+      <p>بوابة الإدارة والمشرفين والمعلمين</p>
       <div class="field"><label>رقم الهاتف</label><input type="text" id="loginPhone" placeholder="01000000000"></div>
-      <div class="field"><label>رمز الدخول (PIN)</label><input type="password" id="loginPin" placeholder="••••"></div>
-      <button class="btn btn-primary" onclick="doLogin()">دخول</button>
+      <div class="field"><label>رمز الدخول (PIN)</label><input type="password" id="loginPin" placeholder="••••••"></div>
+      <button class="btn btn-primary" style="width:100%;padding:11px;" onclick="doLogin()">دخول</button>
       <div id="loginErr" style="color:var(--danger);font-size:12px;margin-top:10px;font-weight:700;"></div>
     </div>
   </div>
 
-  <!-- Main App View -->
   <div id="appView">
     <div class="topbar">
       <div>
@@ -159,17 +159,25 @@
       <!-- 1. Departments -->
       <div class="section" id="sec-departments">
         <div class="card">
-          <h3>إضافة قسم جديد وتسعيرته</h3>
-          <div class="grid-2">
+          <h3 id="deptFormTitle">إضافة قسم جديد وتسعيرته</h3>
+          <input type="hidden" id="editDeptId">
+          <div class="grid-3">
             <div class="field"><label>اسم القسم</label><input type="text" id="deptName" placeholder="مثال: تخاطب"></div>
-            <div class="field"><label>التسعيرة الشهرية (ج.م)</label><input type="number" id="deptPrice" value="0"></div>
+            <div class="field"><label>نظام التسعيرة</label>
+              <select id="deptPricingType">
+                <option value="monthly">بالشهر</option>
+                <option value="session">بالجلسة</option>
+              </select>
+            </div>
+            <div class="field"><label>السعر (ج.م)</label><input type="number" id="deptPrice" value="0"></div>
           </div>
-          <button class="btn btn-success" onclick="addDepartment()">حفظ القسم</button>
+          <button class="btn btn-success" onclick="saveDepartment()">حفظ القسم</button>
+          <button class="btn btn-outline" id="cancelDeptBtn" style="display:none;" onclick="resetDeptForm()">إلغاء التعديل</button>
         </div>
         <div class="card">
           <h3>الأقسام المسجلة</h3>
           <table>
-            <thead><tr><th>#</th><th>اسم القسم</th><th>التسعيرة الشهرية</th><th>المعلمون المرتبطون</th></tr></thead>
+            <thead><tr><th>#</th><th>اسم القسم</th><th>النظام</th><th>السعر</th><th>المعلمون</th><th>إجراءات</th></tr></thead>
             <tbody id="deptsTable"></tbody>
           </table>
         </div>
@@ -178,57 +186,90 @@
       <!-- 2. Teachers -->
       <div class="section" id="sec-teachers">
         <div class="card">
-          <h3>إضافة معلم / أخصائي وربطه بالأقسام</h3>
-          <div class="grid-2">
+          <h3>إضافة معلم / أخصائي (كود عشوائي من 6 أرقام)</h3>
+          <div class="grid-4">
             <div class="field"><label>اسم المعلم</label><input type="text" id="tName"></div>
             <div class="field"><label>رقم الهاتف</label><input type="text" id="tPhone"></div>
-            <div class="field"><label>رمز الدخول (PIN)</label><input type="text" id="tPin" value="1234"></div>
             <div class="field"><label>الراتب الشهري (ج.م)</label><input type="number" id="tSalary" value="0"></div>
+            <div class="field"><label>كود الدخول (6 أرقام عشوائي)</label><input type="text" id="tPin" readonly style="background:#f1f5f9;font-weight:700;text-align:center;" placeholder="يُنشأ تلقائياً"></div>
           </div>
           <div class="field">
-            <label>الأقسام التي يدرّسها (يمكن اختيار أكثر من قسم):</label>
+            <label>الأقسام التي يدرّسها:</label>
             <div class="checkbox-group" id="tDeptChecks"></div>
           </div>
-          <button class="btn btn-success" onclick="addTeacher()">حفظ المعلم</button>
+          <button class="btn btn-success" onclick="addTeacher()">حفظ المعلم وتوليد الكود</button>
         </div>
         <div class="card">
           <h3>قائمة المعلمين</h3>
           <table>
-            <thead><tr><th>#</th><th>الاسم</th><th>الهاتف</th><th>الراتب</th><th>الأقسام</th></tr></thead>
+            <thead><tr><th>#</th><th>الاسم</th><th>الهاتف</th><th>الكود</th><th>الراتب</th><th>الأقسام</th><th>حذف</th></tr></thead>
             <tbody id="teachersTable"></tbody>
           </table>
         </div>
       </div>
 
-      <!-- 3. Students -->
+      <!-- 3. Supervisors -->
+      <div class="section" id="sec-supervisors">
+        <div class="card">
+          <h3>إضافة مشرف / سكرتيرة وتحديد الصلاحيات</h3>
+          <div class="grid-3">
+            <div class="field"><label>الاسم</label><input type="text" id="supName"></div>
+            <div class="field"><label>رقم الهاتف</label><input type="text" id="supPhone"></div>
+            <div class="field"><label>كود الدخول (6 أرقام عشوائي)</label><input type="text" id="supPin" readonly style="background:#f1f5f9;font-weight:700;text-align:center;" placeholder="يُنشأ تلقائياً"></div>
+          </div>
+          <div class="field">
+            <label>صلاحيات الوصول لهذا المشرف:</label>
+            <div class="checkbox-group" id="supPermsChecks">
+              <label class="checkbox-item"><input type="checkbox" value="students"> الطلبة</label>
+              <label class="checkbox-item"><input type="checkbox" value="attendance"> مراجعة الحضور والغياب</label>
+              <label class="checkbox-item"><input type="checkbox" value="reports"> تقارير الحصص</label>
+              <label class="checkbox-item"><input type="checkbox" value="payments_expenses"> تسجيل الدفع والمصروف</label>
+              <label class="checkbox-item"><input type="checkbox" value="finance"> الحساب العام والأرباح</label>
+              <label class="checkbox-item"><input type="checkbox" value="books"> الكتب</label>
+            </div>
+          </div>
+          <button class="btn btn-success" onclick="addSupervisor()">حفظ المشرف وتوليد الكود</button>
+        </div>
+        <div class="card">
+          <h3>قائمة المشرفين</h3>
+          <table>
+            <thead><tr><th>#</th><th>الاسم</th><th>الهاتف</th><th>الكود</th><th>الصلاحيات</th><th>حذف</th></tr></thead>
+            <tbody id="supervisorsTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 4. Students -->
       <div class="section" id="sec-students">
         <div class="card">
-          <h3>تسجيل طالب جديد</h3>
+          <h3 id="studentFormTitle">تسجيل طالب جديد</h3>
+          <input type="hidden" id="editStudentId">
           <div class="grid-2">
             <div class="field"><label>اسم الطالب</label><input type="text" id="sName"></div>
             <div class="field"><label>اسم ولي الأمر</label><input type="text" id="sParent"></div>
-            <div class="field"><label>هاتف ولي الأمر</label><input type="text" id="sPhone"></div>
+            <div class="field"><label>هاتف ولي الأمر (للواتساب)</label><input type="text" id="sPhone" placeholder="01012345678"></div>
             <div class="field"><label>تاريخ الميلاد</label><input type="date" id="sDob"></div>
           </div>
           <div class="field">
-            <label>الأقسام المشترك فيها (يمكن اختيار أكثر من قسم):</label>
+            <label>الأقسام المشترك فيها:</label>
             <div class="checkbox-group" id="sDeptChecks"></div>
           </div>
-          <button class="btn btn-success" onclick="addStudent()">حفظ الطالب</button>
+          <button class="btn btn-success" onclick="saveStudent()">حفظ الطالب</button>
+          <button class="btn btn-outline" id="cancelStudentBtn" style="display:none;" onclick="resetStudentForm()">إلغاء التعديل</button>
         </div>
         <div class="card">
           <h3>قائمة الطلبة</h3>
           <table>
-            <thead><tr><th>#</th><th>الاسم</th><th>ولي الأمر</th><th>الهاتف</th><th>الأقسام المشترك فيها</th></tr></thead>
+            <thead><tr><th>#</th><th>الاسم</th><th>ولي الأمر</th><th>الهاتف</th><th>الأقسام</th><th>إجراءات</th></tr></thead>
             <tbody id="studentsTable"></tbody>
           </table>
         </div>
       </div>
 
-      <!-- 4. Attendance -->
+      <!-- 5. Attendance (Separated from Lesson Reports) -->
       <div class="section" id="sec-attendance">
         <div class="card" id="teacherAttCard" style="display:none;">
-          <h3>تسجيل حضور وانصراف المعلمين (للسكرتيرة والمالك)</h3>
+          <h3>تسجيل حضور وانصراف المعلمين</h3>
           <div class="grid-4">
             <div class="field"><label>المعلم</label><select id="attTeacherId"></select></div>
             <div class="field"><label>التاريخ</label><input type="date" id="attTeacherDate"></div>
@@ -246,11 +287,11 @@
         </div>
 
         <div class="card">
-          <h3>تسجيل حضور الطالب ومحتوى الجلسة ("أعطاهم إيه النهاردة")</h3>
-          <div class="grid-2">
+          <h3 id="attCardHeading">تسجيل حضور وغياب الطلبة (إجباري للمعلم)</h3>
+          <div class="grid-4">
             <div class="field"><label>القسم</label><select id="attDeptId" onchange="loadStudentsForAtt()"></select></div>
             <div class="field"><label>الطالب</label><select id="attStudentId"></select></div>
-            <div class="field"><label>التاريخ</label><input type="date" id="attStudentDate"></div>
+            <div class="field"><label>التاريخ</label><input type="date" id="attStudentDate" onchange="loadAttendanceReview()"></div>
             <div class="field"><label>الحالة</label>
               <select id="attStudentStatus">
                 <option value="present">حاضر</option>
@@ -259,37 +300,54 @@
               </select>
             </div>
           </div>
-          <div class="field"><label>أعطاهم إيه النهاردة / ملاحظات الجلسة</label><textarea id="attLessonNotes" rows="2" placeholder="اكتب ما تم شرحه أو تدريبه اليوم..."></textarea></div>
-          <button class="btn btn-success" onclick="saveStudentAttendance()">حفظ الحضور والملاحظات</button>
+          <button class="btn btn-success" onclick="saveStudentAttendance()">حفظ الحضور</button>
+        </div>
+
+        <div class="card" id="attReviewCard">
+          <h3>مراجعة الحضور والغياب اليومي (للتأكد لو المعلم نسي حد)</h3>
+          <table>
+            <thead><tr><th>#</th><th>الطالب</th><th>القسم</th><th>الحالة</th><th>سُجّل بواسطة</th></tr></thead>
+            <tbody id="attReviewTable"></tbody>
+          </table>
         </div>
       </div>
 
-      <!-- 5. Finance -->
-      <div class="section" id="sec-finance">
+      <!-- 6. Session Reports (Standalone) -->
+      <div class="section" id="sec-reports">
         <div class="card">
-          <div class="grid-2" style="align-items:end;">
-            <div class="field"><label>الشهر المالي</label><input type="month" id="finMonth" onchange="loadFinanceSummary()"></div>
-            <button class="btn btn-outline" onclick="loadFinanceSummary()">🔄 تحديث الحسابات</button>
+          <h3>تسجيل تقرير الحصة (أعطى للطالب إيه النهاردة)</h3>
+          <div class="grid-3">
+            <div class="field"><label>القسم</label><select id="repDeptId" onchange="loadStudentsForRep()"></select></div>
+            <div class="field"><label>الطالب</label><select id="repStudentId"></select></div>
+            <div class="field"><label>التاريخ</label><input type="date" id="repDate"></div>
           </div>
-          <div class="grid-4" style="margin-top:12px;">
-            <div class="stat-box"><div class="val" id="sumIncome">0</div><div class="lbl">إجمالي الداخل (ج.م)</div></div>
-            <div class="stat-box"><div class="val" id="sumExpenses">0</div><div class="lbl">إجمالي المصروف (ج.م)</div></div>
-            <div class="stat-box"><div class="val" id="sumSalaries">0</div><div class="lbl">منها رواتب المعلمين</div></div>
-            <div class="stat-box"><div class="val" id="sumNet" style="color:var(--success)">0</div><div class="lbl">صافي الربح (ج.م)</div></div>
-          </div>
+          <div class="field"><label>محتوى الحصة وما تم تدريبه/شرحه اليوم</label><textarea id="repNotes" rows="3" placeholder="اكتب تقرير الحصة بالتفصيل..."></textarea></div>
+          <button class="btn btn-success" onclick="saveReport()">حفظ التقرير</button>
         </div>
+        <div class="card">
+          <h3>أرشيف تقارير الحصص</h3>
+          <table>
+            <thead><tr><th>التاريخ</th><th>الطالب</th><th>القسم</th><th>المعلم</th><th>تقرير الحصة</th></tr></thead>
+            <tbody id="reportsTable"></tbody>
+          </table>
+        </div>
+      </div>
 
+      <!-- 7. Payments & Expenses (Separated from General Finance) -->
+      <div class="section" id="sec-payments_expenses">
         <div class="grid-2">
           <div class="card">
             <h3>تسجيل دفع طالب (داخل)</h3>
+            <div class="field"><label>الشهر المالي</label><input type="month" id="payMonth"></div>
             <div class="field"><label>الطالب</label><select id="payStudentId"></select></div>
             <div class="field"><label>المبلغ (ج.م)</label><input type="number" id="payAmount"></div>
             <div class="field"><label>ملاحظات</label><input type="text" id="payNotes"></div>
             <button class="btn btn-success" onclick="addPayment()">تسجيل الدفع</button>
           </div>
 
-          <div class="card" id="expenseCard">
+          <div class="card">
             <h3>تسجيل مصروف أو راتب معلم</h3>
+            <div class="field"><label>الشهر المالي</label><input type="month" id="expMonth"></div>
             <div class="field"><label>النوع</label>
               <select id="expCategory" onchange="document.getElementById('expTeacherField').style.display = this.value === 'salary' ? 'block' : 'none'">
                 <option value="other">مصروف عام</option>
@@ -306,21 +364,50 @@
             <button class="btn btn-danger" onclick="addExpense()">تسجيل المصروف</button>
           </div>
         </div>
+      </div>
 
-        <div class="card" id="profitShareCard">
+      <!-- 8. General Finance & Profit Split -->
+      <div class="section" id="sec-finance">
+        <div class="card">
+          <div class="grid-2" style="align-items:end;">
+            <div class="field"><label>الشهر المالي</label><input type="month" id="finMonth" onchange="loadFinanceSummary()"></div>
+            <button class="btn btn-outline" onclick="loadFinanceSummary()">🔄 تحديث الحساب العام</button>
+          </div>
+          <div class="grid-4" style="margin-top:12px;">
+            <div class="stat-box"><div class="val" id="sumIncome">0</div><div class="lbl">إجمالي الداخل (ج.م)</div></div>
+            <div class="stat-box"><div class="val" id="sumExpenses">0</div><div class="lbl">إجمالي المصروف (ج.م)</div></div>
+            <div class="stat-box"><div class="val" id="sumSalaries">0</div><div class="lbl">منها رواتب المعلمين</div></div>
+            <div class="stat-box"><div class="val" id="sumNet" style="color:var(--success)">0</div><div class="lbl">صافي الربح (ج.م)</div></div>
+          </div>
+        </div>
+
+        <div class="card">
           <h3>تقسيم صافي الربح بالنسب (%) — حر الاختيار للمالك</h3>
           <div id="sharesRows"></div>
-          <div style="display:flex; gap:8px; margin-top:10px;">
+          <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
             <button class="btn btn-outline" onclick="addShareRow('', 0)">➕ إضافة شريك / بند</button>
-            <button class="btn btn-primary" style="width:auto;" onclick="saveProfitShares()">💾 حفظ النسب وإعادة الحساب</button>
+            <button class="btn btn-primary" onclick="saveProfitShares()">💾 حفظ النسب وإعادة الحساب</button>
           </div>
         </div>
       </div>
 
-      <!-- 6. Protected Books -->
+      <!-- 9. Books -->
       <div class="section" id="sec-books">
+        <div class="card" id="bookUploadCard" style="display:none;">
+          <h3>إضافة / رفع كتاب</h3>
+          <div class="grid-2">
+            <div class="field"><label>عنوان الكتاب</label><input type="text" id="bTitle"></div>
+            <div class="field"><label>القسم</label><select id="bDeptId"></select></div>
+          </div>
+          <div class="field">
+            <label class="checkbox-item" style="width:fit-content;">
+              <input type="checkbox" id="bCompress" checked> ضغط الملف تلقائياً لتوفير المساحة (عند ربط R2)
+            </label>
+          </div>
+          <button class="btn btn-primary" onclick="alert('سيتم تفعيل الرفع الفعلي والضغط بعد ربط تخزين Cloudflare R2.')">تجهيز الكتاب</button>
+        </div>
         <div class="card">
-          <h3>مكتبة الكتب المحمية (قراءة فقط — ممنوع التحميل أو التصوير)</h3>
+          <h3>الكتب</h3>
           <div class="field"><label>تصفية حسب القسم</label><select id="booksDeptFilter" onchange="loadBooks()"></select></div>
           <table>
             <thead><tr><th>#</th><th>عنوان الكتاب</th><th>القسم</th><th>فتح الكتاب</th></tr></thead>
@@ -329,28 +416,28 @@
         </div>
       </div>
 
-      <!-- 7. Educational Games -->
+      <!-- 10. Games -->
       <div class="section" id="sec-games">
         <div class="card" style="text-align:center; padding:50px 20px;">
           <div style="font-size:46px;">🎮</div>
           <h3 style="margin-top:10px;">قسم الألعاب التعليمية الإلكترونية</h3>
-          <p style="color:var(--muted); font-size:13px;">قريباً — جاري تجهيز الألعاب التعليمية وربطها بالأقسام.</p>
+          <p style="color:var(--muted); font-size:13px;">قريباً — جاري تجهيز الألعاب التعليمية.</p>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Protected Book Viewer Modal -->
+  <!-- Book Viewer Modal -->
   <div id="bookModal" oncontextmenu="return false;">
     <div class="book-viewer">
       <div class="book-header">
         <span id="bookModalTitle">عرض الكتاب</span>
         <button class="btn btn-danger" style="padding:5px 12px;" onclick="closeBookModal()">إغلاق</button>
       </div>
-      <div class="book-body" id="bookBody">
+      <div class="book-body">
         <div class="watermark-layer" id="watermarkLayer"></div>
         <div id="bookContent" style="background:#fff; padding:40px; border-radius:8px; max-width:650px; width:100%; min-height:420px; text-align:center;">
-          <p style="color:var(--muted);">منطقة العرض المحمية للكتاب (يتم عرض صفحات الـ PDF هنا عبر Canvas بعد ربط تخزين R2).</p>
+          <p style="color:var(--muted);">منطقة العرض المحمية للكتاب (قراءة فقط — ممنوع التحميل أو التصوير).</p>
         </div>
       </div>
     </div>
@@ -363,18 +450,27 @@
   let allDepartments = [];
   let allTeachers = [];
   let allStudents = [];
+  let allSupervisors = [];
 
   const today = new Date().toISOString().split("T")[0];
   const currentMonth = today.slice(0, 7);
 
   async function apiFetch(path, options = {}) {
-    const res = await fetch(API + path, {
-      headers: { "Content-Type": "application/json" },
-      ...options
-    });
+    const res = await fetch(API + path, { headers: { "Content-Type": "application/json" }, ...options });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || "خطأ في الاتصال");
     return data;
+  }
+
+  function waLink(phone) {
+    let p = String(phone || "").replace(/\D/g, "");
+    if (p.startsWith("0")) p = "2" + p;
+    return `https://wa.me/${p}`;
+  }
+
+  function copyText(txt) {
+    navigator.clipboard.writeText(txt);
+    alert("تم نسخ الكود: " + txt);
   }
 
   async function doLogin() {
@@ -394,14 +490,22 @@
 
   function logout() { location.reload(); }
 
+  function hasPerm(key) {
+    if (currentUser.role === "owner") return true;
+    return Array.isArray(currentUser.permissions) && currentUser.permissions.includes(key);
+  }
+
   function initApp() {
     document.getElementById("loginView").style.display = "none";
     document.getElementById("appView").style.display = "block";
-    const roleLabel = currentUser.role === "owner" ? "المالك" : (currentUser.role === "secretary" ? "السكرتيرة" : "معلم");
+    const roleLabel = currentUser.role === "owner" ? "المالك" : (currentUser.role === "secretary" ? "مشرف / سكرتيرة" : "معلم");
     document.getElementById("userMeta").innerText = `${currentUser.name} — ${roleLabel} (${currentUser.phone})`;
 
     document.getElementById("attTeacherDate").value = today;
     document.getElementById("attStudentDate").value = today;
+    document.getElementById("repDate").value = today;
+    document.getElementById("payMonth").value = currentMonth;
+    document.getElementById("expMonth").value = currentMonth;
     document.getElementById("finMonth").value = currentMonth;
 
     const tabs = [];
@@ -409,27 +513,34 @@
       tabs.push(
         { id: "departments", label: "الأقسام" },
         { id: "teachers", label: "المعلمون" },
+        { id: "supervisors", label: "المشرفون" },
         { id: "students", label: "الطلبة" },
         { id: "attendance", label: "الحضور والغياب" },
-        { id: "finance", label: "الحسابات والأرباح" },
-        { id: "books", label: "الكتب المحمية" },
+        { id: "reports", label: "تقارير الحصص" },
+        { id: "payments_expenses", label: "الدفع والمصروف" },
+        { id: "finance", label: "الحساب العام" },
+        { id: "books", label: "الكتب" },
         { id: "games", label: "الألعاب التعليمية" }
       );
       document.getElementById("teacherAttCard").style.display = "block";
+      document.getElementById("bookUploadCard").style.display = "block";
     } else if (currentUser.role === "secretary") {
-      tabs.push(
-        { id: "students", label: "الطلبة" },
-        { id: "attendance", label: "حضور الطلبة والمعلمين" },
-        { id: "finance", label: "تسجيل الدفع" },
-        { id: "games", label: "الألعاب التعليمية" }
-      );
-      document.getElementById("teacherAttCard").style.display = "block";
-      document.getElementById("expenseCard").style.display = "none";
-      document.getElementById("profitShareCard").style.display = "none";
+      if (hasPerm("students")) tabs.push({ id: "students", label: "الطلبة" });
+      if (hasPerm("attendance") || (currentUser.permissions || []).length === 0) {
+        tabs.push({ id: "attendance", label: "مراجعة الحضور" });
+        document.getElementById("teacherAttCard").style.display = "block";
+        document.getElementById("attCardHeading").innerText = "تسجيل حضور (في حالة نسيان المعلم فقط)";
+      }
+      if (hasPerm("reports")) tabs.push({ id: "reports", label: "تقارير الحصص" });
+      if (hasPerm("payments_expenses")) tabs.push({ id: "payments_expenses", label: "الدفع والمصروف" });
+      if (hasPerm("finance")) tabs.push({ id: "finance", label: "الحساب العام" });
+      if (hasPerm("books")) tabs.push({ id: "books", label: "الكتب" });
+      tabs.push({ id: "games", label: "الألعاب التعليمية" });
     } else {
       tabs.push(
-        { id: "attendance", label: "حضور طلابي والدرس" },
-        { id: "books", label: "كتب قسمي" },
+        { id: "attendance", label: "حضور طلابي (إجباري)" },
+        { id: "reports", label: "تقارير الحصص" },
+        { id: "books", label: "الكتب" },
         { id: "games", label: "الألعاب التعليمية" }
       );
     }
@@ -449,6 +560,9 @@
     }
     if (id === "finance") loadFinanceSummary();
     if (id === "books") loadBooks();
+    if (id === "attendance") loadAttendanceReview();
+    if (id === "reports") loadReports();
+    if (id === "supervisors") loadSupervisors();
   }
 
   async function loadBaseData() {
@@ -456,78 +570,206 @@
     allTeachers = await apiFetch("/api/teachers");
     allStudents = await apiFetch("/api/students");
 
-    // Departments table & checkboxes
     document.getElementById("deptsTable").innerHTML = allDepartments.map((d, i) =>
-      `<tr><td>${i + 1}</td><td>${d.name}</td><td>${d.monthly_price} ج.م</td><td>${d.teachers || "—"}</td></tr>`
+      `<tr>
+        <td>${i + 1}</td>
+        <td>${d.name}</td>
+        <td><span class="badge">${d.pricing_type === 'session' ? 'بالجلسة' : 'بالشهر'}</span></td>
+        <td>${d.monthly_price} ج.م</td>
+        <td>${d.teachers || "—"}</td>
+        <td>
+          <button class="btn btn-warning btn-sm" onclick='editDepartment(${JSON.stringify(d)})'>تعديل</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteDepartment(${d.id})">حذف</button>
+        </td>
+      </tr>`
     ).join("");
 
     const checkHtml = allDepartments.map(d =>
-      `<label class="checkbox-item"><input type="checkbox" value="${d.id}"> ${d.name} (${d.monthly_price} ج.م)</label>`
+      `<label class="checkbox-item"><input type="checkbox" value="${d.id}"> ${d.name} (${d.monthly_price} ج.م/${d.pricing_type === 'session' ? 'جلسة' : 'شهر'})</label>`
     ).join("");
     document.getElementById("tDeptChecks").innerHTML = checkHtml;
     document.getElementById("sDeptChecks").innerHTML = checkHtml;
 
-    // Teachers table & selects
     document.getElementById("teachersTable").innerHTML = allTeachers.map((t, i) =>
-      `<tr><td>${i + 1}</td><td>${t.name}</td><td>${t.phone}</td><td>${t.salary} ج.م</td><td>${t.department_names || "—"}</td></tr>`
+      `<tr>
+        <td>${i + 1}</td>
+        <td>${t.name}</td>
+        <td>${t.phone}</td>
+        <td><button class="btn btn-outline btn-sm" onclick="copyText('${t.pin}')">📋 ${t.pin}</button></td>
+        <td>${t.salary} ج.م</td>
+        <td>${t.department_names || "—"}</td>
+        <td><button class="btn btn-danger btn-sm" onclick="deleteTeacher(${t.id})">حذف</button></td>
+      </tr>`
     ).join("");
     const tOpts = allTeachers.map(t => `<option value="${t.id}">${t.name}</option>`).join("");
     document.getElementById("attTeacherId").innerHTML = tOpts;
     document.getElementById("expTeacherId").innerHTML = tOpts;
 
-    // Students table & selects
     document.getElementById("studentsTable").innerHTML = allStudents.map((s, i) =>
-      `<tr><td>${i + 1}</td><td>${s.name}</td><td>${s.parent_name || "—"}</td><td>${s.parent_phone}</td><td>${s.department_names || "—"}</td></tr>`
+      `<tr>
+        <td>${i + 1}</td>
+        <td>${s.name}</td>
+        <td>${s.parent_name || "—"}</td>
+        <td>${s.parent_phone}</td>
+        <td>${s.department_names || "—"}</td>
+        <td>
+          <a class="btn btn-wa btn-sm" target="_blank" href="${waLink(s.parent_phone)}">واتساب</a>
+          <button class="btn btn-warning btn-sm" onclick='editStudent(${JSON.stringify(s)})'>تعديل</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteStudent(${s.id})">حذف</button>
+        </td>
+      </tr>`
     ).join("");
     document.getElementById("payStudentId").innerHTML = allStudents.map(s => `<option value="${s.id}">${s.name}</option>`).join("");
 
-    // Dept selects for attendance & books
     const visibleDepts = currentUser.role === "teacher" ? userDepartments : allDepartments;
-    document.getElementById("attDeptId").innerHTML = visibleDepts.map(d => `<option value="${d.id}">${d.name}</option>`).join("");
-    document.getElementById("booksDeptFilter").innerHTML = visibleDepts.map(d => `<option value="${d.id}">${d.name}</option>`).join("");
+    const dOpts = visibleDepts.map(d => `<option value="${d.id}">${d.name}</option>`).join("");
+    document.getElementById("attDeptId").innerHTML = dOpts;
+    document.getElementById("repDeptId").innerHTML = dOpts;
+    document.getElementById("booksDeptFilter").innerHTML = dOpts;
+    document.getElementById("bDeptId").innerHTML = allDepartments.map(d => `<option value="${d.id}">${d.name}</option>`).join("");
     loadStudentsForAtt();
+    loadStudentsForRep();
   }
 
-  async function addDepartment() {
-    await apiFetch("/api/departments", {
-      method: "POST",
-      body: JSON.stringify({ name: document.getElementById("deptName").value, monthly_price: Number(document.getElementById("deptPrice").value) })
-    });
+  function editDepartment(d) {
+    document.getElementById("editDeptId").value = d.id;
+    document.getElementById("deptName").value = d.name;
+    document.getElementById("deptPricingType").value = d.pricing_type || "monthly";
+    document.getElementById("deptPrice").value = d.monthly_price;
+    document.getElementById("deptFormTitle").innerText = "تعديل القسم";
+    document.getElementById("cancelDeptBtn").style.display = "inline-block";
+  }
+
+  function resetDeptForm() {
+    document.getElementById("editDeptId").value = "";
     document.getElementById("deptName").value = "";
+    document.getElementById("deptPrice").value = 0;
+    document.getElementById("deptFormTitle").innerText = "إضافة قسم جديد وتسعيرته";
+    document.getElementById("cancelDeptBtn").style.display = "none";
+  }
+
+  async function saveDepartment() {
+    const id = document.getElementById("editDeptId").value;
+    const body = {
+      name: document.getElementById("deptName").value.trim(),
+      pricing_type: document.getElementById("deptPricingType").value,
+      monthly_price: Number(document.getElementById("deptPrice").value)
+    };
+    if (!body.name) return alert("اكتب اسم القسم");
+    await apiFetch(id ? `/api/departments/${id}` : "/api/departments", { method: id ? "PUT" : "POST", body: JSON.stringify(body) });
+    resetDeptForm();
+    loadBaseData();
+  }
+
+  async function deleteDepartment(id) {
+    if (!confirm("هل تريد حذف هذا القسم؟")) return;
+    await apiFetch(`/api/departments/${id}`, { method: "DELETE" });
     loadBaseData();
   }
 
   async function addTeacher() {
     const department_ids = [...document.querySelectorAll("#tDeptChecks input:checked")].map(x => Number(x.value));
-    await apiFetch("/api/teachers", {
+    const res = await apiFetch("/api/teachers", {
       method: "POST",
       body: JSON.stringify({
-        name: document.getElementById("tName").value,
-        phone: document.getElementById("tPhone").value,
-        pin: document.getElementById("tPin").value,
+        name: document.getElementById("tName").value.trim(),
+        phone: document.getElementById("tPhone").value.trim(),
         salary: Number(document.getElementById("tSalary").value),
         department_ids
       })
     });
+    document.getElementById("tPin").value = res.pin;
+    alert("تم حفظ المعلم. كود الدخول العشوائي: " + res.pin);
     document.getElementById("tName").value = "";
     document.getElementById("tPhone").value = "";
     loadBaseData();
   }
 
-  async function addStudent() {
-    const department_ids = [...document.querySelectorAll("#sDeptChecks input:checked")].map(x => Number(x.value));
-    await apiFetch("/api/students", {
+  async function deleteTeacher(id) {
+    if (!confirm("هل تريد حذف هذا المعلم؟")) return;
+    await apiFetch(`/api/teachers/${id}`, { method: "DELETE" });
+    loadBaseData();
+  }
+
+  async function loadSupervisors() {
+    if (currentUser.role !== "owner") return;
+    allSupervisors = await apiFetch("/api/supervisors");
+    document.getElementById("supervisorsTable").innerHTML = allSupervisors.map((s, i) =>
+      `<tr>
+        <td>${i + 1}</td>
+        <td>${s.name}</td>
+        <td>${s.phone}</td>
+        <td><button class="btn btn-outline btn-sm" onclick="copyText('${s.pin}')">📋 ${s.pin}</button></td>
+        <td>${(s.permissions || []).join("، ") || "مراجعة فقط"}</td>
+        <td><button class="btn btn-danger btn-sm" onclick="deleteSupervisor(${s.id})">حذف</button></td>
+      </tr>`
+    ).join("");
+  }
+
+  async function addSupervisor() {
+    const permissions = [...document.querySelectorAll("#supPermsChecks input:checked")].map(x => x.value);
+    const res = await apiFetch("/api/supervisors", {
       method: "POST",
       body: JSON.stringify({
-        name: document.getElementById("sName").value,
-        parent_name: document.getElementById("sParent").value,
-        parent_phone: document.getElementById("sPhone").value,
-        birth_date: document.getElementById("sDob").value,
-        department_ids
+        name: document.getElementById("supName").value.trim(),
+        phone: document.getElementById("supPhone").value.trim(),
+        permissions
       })
     });
+    document.getElementById("supPin").value = res.pin;
+    alert("تم حفظ المشرف. كود الدخول العشوائي: " + res.pin);
+    document.getElementById("supName").value = "";
+    document.getElementById("supPhone").value = "";
+    loadSupervisors();
+  }
+
+  async function deleteSupervisor(id) {
+    if (!confirm("هل تريد حذف هذا المشرف؟")) return;
+    await apiFetch(`/api/supervisors/${id}`, { method: "DELETE" });
+    loadSupervisors();
+  }
+
+  function editStudent(s) {
+    document.getElementById("editStudentId").value = s.id;
+    document.getElementById("sName").value = s.name;
+    document.getElementById("sParent").value = s.parent_name || "";
+    document.getElementById("sPhone").value = s.parent_phone;
+    document.getElementById("sDob").value = s.birth_date || "";
+    const ids = String(s.department_ids || "").split(",").filter(Boolean);
+    document.querySelectorAll("#sDeptChecks input").forEach(cb => cb.checked = ids.includes(cb.value));
+    document.getElementById("studentFormTitle").innerText = "تعديل بيانات الطالب";
+    document.getElementById("cancelStudentBtn").style.display = "inline-block";
+  }
+
+  function resetStudentForm() {
+    document.getElementById("editStudentId").value = "";
     document.getElementById("sName").value = "";
+    document.getElementById("sParent").value = "";
     document.getElementById("sPhone").value = "";
+    document.getElementById("sDob").value = "";
+    document.querySelectorAll("#sDeptChecks input").forEach(cb => cb.checked = false);
+    document.getElementById("studentFormTitle").innerText = "تسجيل طالب جديد";
+    document.getElementById("cancelStudentBtn").style.display = "none";
+  }
+
+  async function saveStudent() {
+    const id = document.getElementById("editStudentId").value;
+    const department_ids = [...document.querySelectorAll("#sDeptChecks input:checked")].map(x => Number(x.value));
+    const body = {
+      name: document.getElementById("sName").value.trim(),
+      parent_name: document.getElementById("sParent").value.trim(),
+      parent_phone: document.getElementById("sPhone").value.trim(),
+      birth_date: document.getElementById("sDob").value,
+      department_ids
+    };
+    await apiFetch(id ? `/api/students/${id}` : "/api/students", { method: id ? "PUT" : "POST", body: JSON.stringify(body) });
+    resetStudentForm();
+    loadBaseData();
+  }
+
+  async function deleteStudent(id) {
+    if (!confirm("هل تريد حذف هذا الطالب؟")) return;
+    await apiFetch(`/api/students/${id}`, { method: "DELETE" });
     loadBaseData();
   }
 
@@ -536,6 +778,13 @@
     if (!deptId) return;
     const list = await apiFetch("/api/students?department_id=" + deptId);
     document.getElementById("attStudentId").innerHTML = list.map(s => `<option value="${s.id}">${s.name}</option>`).join("");
+  }
+
+  async function loadStudentsForRep() {
+    const deptId = document.getElementById("repDeptId").value;
+    if (!deptId) return;
+    const list = await apiFetch("/api/students?department_id=" + deptId);
+    document.getElementById("repStudentId").innerHTML = list.map(s => `<option value="${s.id}">${s.name}</option>`).join("");
   }
 
   async function saveTeacherAttendance() {
@@ -549,7 +798,7 @@
         recorded_by: currentUser.id
       })
     });
-    alert("تم تسجيل حضور المعلم بنجاح");
+    alert("تم تسجيل حضور المعلم");
   }
 
   async function saveStudentAttendance() {
@@ -561,12 +810,45 @@
         teacher_id: currentUser.role === "teacher" ? currentUser.id : null,
         date: document.getElementById("attStudentDate").value,
         status: document.getElementById("attStudentStatus").value,
-        lesson_notes: document.getElementById("attLessonNotes").value,
         recorded_by: currentUser.id
       })
     });
-    document.getElementById("attLessonNotes").value = "";
-    alert("تم حفظ حضور الطالب ومحتوى الجلسة");
+    loadAttendanceReview();
+    alert("تم حفظ الحضور");
+  }
+
+  async function loadAttendanceReview() {
+    const date = document.getElementById("attStudentDate").value;
+    const list = await apiFetch("/api/attendance/student?date=" + date);
+    const lbl = { present: "حاضر", absent: "غائب", excused: "معتذر" };
+    document.getElementById("attReviewTable").innerHTML = list.length
+      ? list.map((r, i) => `<tr><td>${i + 1}</td><td>${r.student_name}</td><td>${r.department_name}</td><td>${lbl[r.status] || r.status}</td><td>${r.teacher_name || "الإدارة"}</td></tr>`).join("")
+      : `<tr><td colspan="5">لا توجد سجلات حضور لهذا اليوم بعد</td></tr>`;
+  }
+
+  async function saveReport() {
+    const notes = document.getElementById("repNotes").value.trim();
+    if (!notes) return alert("اكتب تقرير الحصة أولاً");
+    await apiFetch("/api/reports", {
+      method: "POST",
+      body: JSON.stringify({
+        student_id: Number(document.getElementById("repStudentId").value),
+        department_id: Number(document.getElementById("repDeptId").value),
+        teacher_id: currentUser.role === "teacher" ? currentUser.id : null,
+        date: document.getElementById("repDate").value,
+        lesson_notes: notes
+      })
+    });
+    document.getElementById("repNotes").value = "";
+    loadReports();
+    alert("تم حفظ تقرير الحصة");
+  }
+
+  async function loadReports() {
+    const list = await apiFetch("/api/reports");
+    document.getElementById("reportsTable").innerHTML = list.length
+      ? list.map(r => `<tr><td>${r.date}</td><td>${r.student_name}</td><td>${r.department_name}</td><td>${r.teacher_name || "—"}</td><td style="text-align:right;">${r.lesson_notes}</td></tr>`).join("")
+      : `<tr><td colspan="5">لا توجد تقارير حصص محفوظة بعد</td></tr>`;
   }
 
   async function addPayment() {
@@ -574,14 +856,14 @@
       method: "POST",
       body: JSON.stringify({
         student_id: Number(document.getElementById("payStudentId").value),
-        month: document.getElementById("finMonth").value,
+        month: document.getElementById("payMonth").value,
         amount: Number(document.getElementById("payAmount").value),
         recorded_by: currentUser.id,
         notes: document.getElementById("payNotes").value
       })
     });
     document.getElementById("payAmount").value = "";
-    loadFinanceSummary();
+    alert("تم تسجيل الدفع");
   }
 
   async function addExpense() {
@@ -589,7 +871,7 @@
     await apiFetch("/api/expenses", {
       method: "POST",
       body: JSON.stringify({
-        month: document.getElementById("finMonth").value,
+        month: document.getElementById("expMonth").value,
         category,
         title: document.getElementById("expTitle").value,
         amount: Number(document.getElementById("expAmount").value),
@@ -599,7 +881,7 @@
     });
     document.getElementById("expTitle").value = "";
     document.getElementById("expAmount").value = "";
-    loadFinanceSummary();
+    alert("تم تسجيل المصروف");
   }
 
   async function loadFinanceSummary() {
@@ -643,7 +925,7 @@
     if (!deptId) return;
     const list = await apiFetch("/api/books?department_id=" + deptId);
     document.getElementById("booksTable").innerHTML = list.length
-      ? list.map((b, i) => `<tr><td>${i + 1}</td><td>${b.title}</td><td>${b.department_name}</td><td><button class="btn btn-primary" onclick="openBookModal('${b.title}')">قراءة</button></td></tr>`).join("")
+      ? list.map((b, i) => `<tr><td>${i + 1}</td><td>${b.title}</td><td>${b.department_name}</td><td><button class="btn btn-primary btn-sm" onclick="openBookModal('${b.title}')">قراءة</button></td></tr>`).join("")
       : `<tr><td colspan="4">لا توجد كتب مضافة لهذا القسم بعد</td></tr>`;
   }
 
@@ -658,14 +940,12 @@
     document.getElementById("bookModal").style.display = "none";
   }
 
-  // Anti-download shortcuts & blur protection
   document.addEventListener("keydown", e => {
     if ((e.ctrlKey || e.metaKey) && ["s", "p", "u"].includes(e.key.toLowerCase())) e.preventDefault();
   });
   window.addEventListener("blur", () => document.getElementById("bookContent")?.classList.add("blurred"));
   window.addEventListener("focus", () => document.getElementById("bookContent")?.classList.remove("blurred"));
-</script>
-<script>
+
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js");
   }
